@@ -26,6 +26,18 @@ The launcher's **Runtimes** page downloads and verifies the Agility SDK, DLSS, S
 2. Start `mad-albos-launcher.exe`, choose your game folder, and install the recommended files under **Runtimes**.
 3. Press **Play**.
 
+**New here? Read the [player guide](GUIDE.md).** It covers the quick start, which preset fits your PC, screen shapes, frame generation and troubleshooting.
+
+### Without the launcher: presets
+
+The [`presets`](presets) folder has double-click files that start the game with ready-made settings, in both release ZIPs:
+
+- `PLAY_ULTRA`, `PLAY_HIGH`, `PLAY_PERFORMANCE`, `PLAY_LOW_CPU`, `PLAY_AMD_EXPERIMENTAL`, `PLAY_BENCHMARK` and `PLAY_MFG_3X`: settings for different graphics cards and CPUs. The first one you start asks for your game folder once.
+- `ASPECT_*`: the screen shape (16:9, 21:9 at 1080p, 1440p or 1600p, 32:9, or your monitor's own).
+- `NVIDIA_PROFILE`: sets NVIDIA's shader heap driver setting for `mad-albos.exe`. Run it once on an NVIDIA card.
+
+See [GUIDE.md](GUIDE.md) for what each one does.
+
 To keep launcher settings beside the executable, create an empty `mad-albos-portable.txt` next to `mad-albos-launcher.exe` before the first launch.
 
 Command line, without the launcher:

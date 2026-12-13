@@ -33,3 +33,8 @@ node_modules/
 /logs/
 /saves/
 /storage/
+/target-public/
+
+# Per-player state written by the preset files.
+/presets/game_dir.txt
+/presets/aspect.txt
