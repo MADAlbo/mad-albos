@@ -103,7 +103,10 @@ if exist "%MAD_ROOT%\launcher-config.json" set "MAD_BASE=%MAD_ROOT%"
 if not defined LARP_DATA_DIR if exist "%MAD_GAME%\data\" set "LARP_DATA_DIR=%MAD_GAME%\data"
 if not defined LARP_DATA_DIR if exist "%MAD_ROOT%\data\" set "LARP_DATA_DIR=%MAD_ROOT%\data"
 if not defined LARP_DATA_DIR set "LARP_DATA_DIR=%MAD_BASE%\data"
-if not defined LARP_CACHE_DIR if exist "%MAD_ROOT%\cache\" set "LARP_CACHE_DIR=%MAD_ROOT%\cache"
+rem The shader cache (several GB) stays in a "cache" folder beside mad-albos.exe, on the same drive,
+rem not in %APPDATA% on C:. To share the launcher's cache in %APPDATA% instead, set MAD_CACHE_IN_APPDATA=1 here.
+if not defined MAD_CACHE_IN_APPDATA set "MAD_CACHE_IN_APPDATA=0"
+if not defined LARP_CACHE_DIR if not "%MAD_CACHE_IN_APPDATA%"=="1" set "LARP_CACHE_DIR=%MAD_ROOT%\cache"
 if not defined LARP_CACHE_DIR set "LARP_CACHE_DIR=%MAD_BASE%\cache"
 if not exist "%LARP_DATA_DIR%\" mkdir "%LARP_DATA_DIR%"
 if not exist "%LARP_CACHE_DIR%\" mkdir "%LARP_CACHE_DIR%"
@@ -150,13 +153,22 @@ echo Upscaler     : %LARP_UPSCALER% (%LARP_UPSCALER_SCALE%)   Ray tracing: %LARP
 echo Frame gen    : %LARP_FRAME_GENERATION% (%LARP_FRAME_GENERATOR%)   Reflex: %LARP_REFLEX%
 echo Log          : "%MAD_LOG%"
 echo.
-echo Starting the game. The first start translates shaders: expect hitches and a red
+if "%MAD_PREPARE%"=="1" echo Preparing shaders only: the game does not start.
+if not "%MAD_PREPARE%"=="1" echo Starting the game. The first start translates shaders: expect hitches and a red
 echo progress bar for some minutes. Keep this window open while you play.
 echo.
 
 (echo MAD Albos preset %MAD_PRESET%, console %MAD_CONSOLE%& set LARP_& echo.)>"%MAD_LOG%" 2>&1
 cd /d "%MAD_ROOT%"
+if "%MAD_PREPARE%"=="1" goto :prepare
 "%MAD_EXE%" run "%MAD_GAME%\game_scarlett_master.exe" --console %MAD_CONSOLE% --execute >>"%MAD_LOG%" 2>&1
+goto :after_run
+:prepare
+rem PREPARE_SHADERS.cmd: translate the shaders (and warm the driver's pipelines) into this preset's cache
+rem before playing, with the same settings, so the first start in the game does not wait on them.
+echo Preparing shaders for %MAD_PRESET% before playing. This uses all CPU cores and can take 10-30 minutes.
+"%MAD_EXE%" prepare-shaders --prepare-mode balanced "%MAD_GAME%" >>"%MAD_LOG%" 2>&1
+:after_run
 set "MAD_RC=%ERRORLEVEL%"
 if "%MAD_RC%"=="0" goto :done
 

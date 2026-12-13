@@ -42,7 +42,9 @@ Open a PLAY file in Notepad. Each setting has a comment above it with the values
 
 A value set in a PLAY file wins over the in-game settings overlay (**F10**) for that run. The overlay then shows the setting as "Fixed by ... in the environment". To change it in the overlay instead, delete its line from the PLAY file.
 
-The PLAY files use the same settings, saves and shader cache folders as the launcher does with its default folders.
+The PLAY files use the same settings and saves folders as the launcher does with its default folders.
+
+**Shader cache:** the PLAY files keep the shader cache in a `cache` folder beside `mad-albos.exe`, so it lands on the drive you unzipped to. It grows to several GB. The launcher keeps its cache in `%APPDATA%\app.madalbos.launcher\cache` on C: by default: if your C: drive is small, unzip MAD Albos to a bigger drive and use the PLAY files, or create a `mad-albos-portable.txt` file beside `mad-albos.exe` so the launcher keeps everything in that folder too. To make the PLAY files share the launcher's cache, open `presets\_run.cmd` and set `MAD_CACHE_IN_APPDATA=1`.
 
 ## Screen shape
 
@@ -79,7 +81,9 @@ Frame generation works best when the real frame rate is already about 40 or high
 
 ## First start: shader compiling
 
-On the first start, MAD Albos translates the game's shaders for your graphics card. While it does, a **red progress bar** shows, and the game hitches and stutters, sometimes for several minutes. This is normal. The results are cached, so later starts are much smoother. A driver update or a new MAD Albos version can start the process again.
+**Skip most of the wait:** run `presets\PREPARE_SHADERS.cmd` once before playing and type the preset you use (for example `ULTRA`). It compiles the shaders with that preset's settings while you do something else (10-30 minutes, all CPU cores), and the game does not start. Run it again after a new MAD Albos version or a graphics driver update.
+
+On the first start, MAD Albos translates the game's shaders for your graphics card. While it does, a **red progress bar** shows, and the game hitches and stutters, sometimes for 10-15 minutes on a completely fresh start. This is normal, not frozen. The results are cached, so later starts are much smoother. A driver update or a new MAD Albos version can start the process again.
 
 ## Honest performance note
 
